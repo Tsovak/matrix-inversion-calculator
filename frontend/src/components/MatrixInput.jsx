@@ -81,7 +81,7 @@ export default function MatrixInput(props) {
             onChange={handleSizeChange}
             aria-label="Select matrix size"
           >
-            <For each={[2, 3, 4, 5, 6, 7, 8, 9, 10]}>
+            <For each={[2, 3, 4, 5, 6, 7, 8, 9, 10, 50, 1000]}>
               {(size) => (
                 <option value={size}>{size}x{size}</option>
               )}

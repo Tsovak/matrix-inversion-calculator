@@ -9,7 +9,7 @@ A modern Single Page Application (SPA) for calculating matrix inverses, built wi
 
 ## Features
 
-- 🎯 **Interactive Matrix Input**: Dynamic table input with validation for matrices from 2×2 to 10×10
+- 🎯 **Interactive Matrix Input**: Dynamic table input with validation for matrices from 2×2 to 1000×1000
 - 🧮 **Precise Calculations**: Powered by Apache Commons Math library for accurate matrix inversion
 - 📊 **Mathematical Notation**: Display results in proper mathematical formatting with matrix brackets
 - 🎲 **Quick Fill Options**: Generate random matrices or identity matrices for testing

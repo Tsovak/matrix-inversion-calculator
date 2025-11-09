@@ -62,19 +62,39 @@
 
 .matrix-display {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   margin: 24px 0;
   overflow-x: auto;
 }
 
 .matrix-bracket {
-  font-size: 48px;
+  font-size: 200%;
   font-weight: 100;
   color: #333;
-  padding: 0 12px;
+  padding: 0 8px;
   display: flex;
   align-items: center;
+  position: relative;
+}
+
+.matrix-bracket::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+}
+
+.matrix-bracket.left {
+  transform: scaleY(var(--bracket-scale, 1));
+  transform-origin: center;
+}
+
+.matrix-bracket.right {
+  transform: scaleY(var(--bracket-scale, 1));
+  transform-origin: center;
 }
 
 .output-matrix {

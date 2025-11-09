@@ -106,9 +106,9 @@ public class MatrixService {
         }
 
         // Check matrix size constraints
-        if (rows < 2 || rows > 10) {
+        if (rows < 2 || rows > 1000) {
             throw new InvalidMatrixException(
-                String.format("Matrix size must be between 2x2 and 10x10. Got %dx%d", rows, cols)
+                String.format("Matrix size must be between 2x2 and 1000x1000. Got %dx%d", rows, cols)
             );
         }
 

@@ -46,7 +46,7 @@ export default function Calculator() {
     <div class="calculator-container">
       <header class="calculator-header">
         <h1>Matrix Inversion Calculator</h1>
-        <p>Calculate the inverse of square matrices (2×2 to 10×10)</p>
+        <p>Calculate the inverse of square matrices (2×2 to 1000×1000)</p>
       </header>
 
       <div class="calculator-content">

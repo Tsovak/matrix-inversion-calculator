@@ -1,4 +1,4 @@
-import { For, Show, createSignal } from 'solid-js';
+import { For, Show, createSignal, createEffect } from 'solid-js';
 import {
   formatMatrixValue,
   copyMatrixToClipboard,
@@ -16,6 +16,19 @@ import './MatrixOutput.css';
  */
 export default function MatrixOutput(props) {
   const [copied, setCopied] = createSignal(false);
+  let matrixDisplayRef;
+  let matrixTableRef;
+
+  // Update bracket scale based on table height
+  createEffect(() => {
+    if (props.result?.success && matrixTableRef && matrixDisplayRef) {
+      setTimeout(() => {
+        const tableHeight = matrixTableRef.offsetHeight;
+        const scale = Math.max(1, tableHeight / 40);
+        matrixDisplayRef.style.setProperty('--bracket-scale', scale);
+      }, 50);
+    }
+  });
 
   const handleCopy = async () => {
     if (props.result?.inverted) {
@@ -53,9 +66,9 @@ export default function MatrixOutput(props) {
       <Show when={!props.loading && props.result}>
         <Show when={props.result.success}>
           <div class="success-state">
-            <div class="matrix-display" role="region" aria-label="Inverted matrix">
-              <div class="matrix-bracket left">[</div>
-              <table class="output-matrix">
+            <div class="matrix-display" ref={matrixDisplayRef} role="region" aria-label="Inverted matrix">
+              <div class="matrix-bracket left">(</div>
+              <table class="output-matrix" ref={matrixTableRef}>
                 <tbody>
                   <For each={props.result.inverted}>
                     {(row) => (
@@ -72,7 +85,7 @@ export default function MatrixOutput(props) {
                   </For>
                 </tbody>
               </table>
-              <div class="matrix-bracket right">]</div>
+              <div class="matrix-bracket right">)</div>
             </div>
 
             <div class="result-info">

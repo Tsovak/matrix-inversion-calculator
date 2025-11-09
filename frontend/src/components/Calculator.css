@@ -23,10 +23,13 @@
 }
 
 .calculator-content {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
   margin-bottom: 40px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .input-section,
@@ -84,13 +87,6 @@
 
 .calculator-footer strong {
   font-weight: 600;
-}
-
-/* Desktop layout */
-@media (min-width: 992px) {
-  .calculator-content {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 /* Tablet */
