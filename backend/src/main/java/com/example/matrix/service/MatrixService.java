@@ -1,6 +1,7 @@
 package com.example.matrix.service;
 
 import com.example.matrix.exception.InvalidMatrixException;
+import com.example.matrix.exception.MatrixException;
 import com.example.matrix.exception.NonInvertibleMatrixException;
 import com.example.matrix.model.MatrixRequest;
 import com.example.matrix.model.MatrixResponse;
