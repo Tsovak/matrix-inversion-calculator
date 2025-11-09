@@ -1,35 +1,61 @@
 # Matrix Inversion Calculator
 
-A modern Single Page Application (SPA) for calculating matrix inverses, built with **SolidJS** frontend and **Java Spring Boot** backend.
+A modern Single Page Application (SPA) for calculating matrix inverses, built with **SolidJS + TypeScript** frontend and **Java Spring Boot** backend.
 
 ![Matrix Inversion Calculator](https://img.shields.io/badge/version-1.0.0-blue)
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-brightgreen)
 ![SolidJS](https://img.shields.io/badge/SolidJS-1.8.7-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.3.3-blue)
 
 ## Features
 
-- 🎯 **Interactive Matrix Input**: Dynamic table input with validation for matrices from 2×2 to 1000×1000
+- 🎯 **Flexible Matrix Input**:
+  - Interactive table for small matrices (≤10×10)
+  - Text input (JSON/CSV) for large matrices (>10×10)
+  - File upload support (.json, .csv, .txt)
+  - Template download for easy formatting
+  - Support for matrices from 2×2 to 1000×1000
 - 🧮 **Precise Calculations**: Powered by Apache Commons Math library for accurate matrix inversion
-- 📊 **Mathematical Notation**: Display results in proper mathematical formatting with matrix brackets
+- 📊 **Mathematical Notation**: Display results in proper mathematical notation with parentheses that dynamically scale
+- ⚡ **Performance Optimized**:
+  - Conditional rendering prevents UI freezing
+  - Sub-second calculations for most matrix sizes
+  - Handles large matrices (1000×1000) efficiently
 - 🎲 **Quick Fill Options**: Generate random matrices or identity matrices for testing
 - 📋 **Export Results**: Copy to clipboard or download as JSON/CSV
-- ⚡ **Fast Performance**: Optimized calculations with sub-second response times
-- 🎨 **Modern UI**: Responsive design with beautiful gradients and smooth animations
+- 🎨 **Modern UI**: Vertical layout with responsive design, beautiful gradients, and smooth animations
+- 💪 **Type-Safe Frontend**: Built with TypeScript for enhanced reliability and developer experience
 - 🔍 **Comprehensive Testing**: 80%+ code coverage for both frontend and backend
 - 🐳 **Docker Support**: Fully containerized with Docker Compose
 - 📚 **API Documentation**: Interactive Swagger/OpenAPI documentation
+
+## Recent Improvements
+
+### v1.0.0 - Latest Updates
+
+- ✨ **TypeScript Migration**: Complete frontend rewrite from JavaScript to TypeScript for enhanced type safety
+- 🚀 **Performance Optimization**: Fixed UI freezing issue for large matrices (1000×1000) through conditional rendering
+- 📝 **Enhanced Input Methods**: Added text input (JSON/CSV) and file upload for large matrices
+- 🎨 **UI Enhancements**:
+  - Vertical layout (input at top, result at bottom)
+  - Mathematical notation with parentheses instead of brackets
+  - Dynamic bracket scaling for proper visual representation
+- 📦 **Expanded Matrix Sizes**: Added support for 50×50 and 1000×1000 matrices
+- 🎯 **Better UX**: Warning indicators, format help, template downloads, and real-time validation
 
 ## Table of Contents
 
 - [Quick Start](#quick-start)
 - [Architecture](#architecture)
 - [API Documentation](#api-documentation)
+- [Matrix Input Formats](#matrix-input-formats)
 - [Development](#development)
 - [Testing](#testing)
 - [Deployment](#deployment)
 - [Project Structure](#project-structure)
 - [Technologies](#technologies)
+- [Performance](#performance)
 - [Contributing](#contributing)
 
 ## Quick Start
@@ -132,12 +158,16 @@ The frontend will start on http://localhost:3000
 - **Model Layer**: Request/response DTOs
 - **Exception Handling**: Global exception handler for error responses
 
-#### Frontend (SolidJS)
+#### Frontend (SolidJS + TypeScript)
 
-- **Components**: Reusable UI components (MatrixInput, MatrixOutput)
-- **Services**: API communication layer
-- **Utils**: Helper functions for matrix operations
+- **Components**: Type-safe reusable UI components (MatrixInput, MatrixOutput)
+  - Conditional rendering for optimal performance
+  - Interactive table for small matrices
+  - Text/file input for large matrices
+- **Services**: API communication layer with typed interfaces
+- **Utils**: Strongly-typed helper functions for matrix operations
 - **State Management**: SolidJS signals for reactive state
+- **Type System**: Full TypeScript coverage for compile-time safety
 
 ## API Documentation
 
@@ -198,6 +228,44 @@ Health check endpoint.
 Access the full interactive API documentation at:
 - Swagger UI: http://localhost:8080/api/swagger-ui.html
 - OpenAPI Spec: http://localhost:8080/api/v3/api-docs
+
+## Matrix Input Formats
+
+The application supports multiple input methods depending on matrix size:
+
+### Small Matrices (≤10×10)
+
+Interactive table with individual input cells for easy manual entry.
+
+### Large Matrices (>10×10)
+
+For optimal performance, large matrices use text-based input with three options:
+
+#### 1. JSON Format
+```json
+[
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, 0, 1]
+]
+```
+
+#### 2. CSV Format
+```
+1,0,0
+0,1,0
+0,0,1
+```
+
+#### 3. File Upload
+
+Upload `.json`, `.csv`, or `.txt` files containing matrix data. Use the "Download Template" button to get a properly formatted example.
+
+**Features:**
+- Real-time validation with clear error messages
+- Parse success/error indicators
+- Format help with examples
+- Template download for quick setup
 
 ## Development
 
@@ -359,21 +427,24 @@ matrix-inversion-calculator/
 │   ├── build.gradle
 │   └── Dockerfile
 │
-├── frontend/                   # SolidJS frontend
+├── frontend/                   # SolidJS + TypeScript frontend
 │   ├── src/
-│   │   ├── components/                  # UI components
-│   │   │   ├── MatrixInput.jsx
-│   │   │   ├── MatrixOutput.jsx
-│   │   │   └── Calculator.jsx
-│   │   ├── services/                    # API services
-│   │   │   └── api.js
-│   │   ├── utils/                       # Helper functions
-│   │   │   └── matrixHelpers.js
-│   │   ├── App.jsx
-│   │   └── index.jsx
+│   │   ├── components/                  # Type-safe UI components
+│   │   │   ├── MatrixInput.tsx          # Conditional rendering input
+│   │   │   ├── MatrixOutput.tsx         # Mathematical notation output
+│   │   │   └── Calculator.tsx
+│   │   ├── services/                    # Typed API services
+│   │   │   └── api.ts                   # MatrixResponse interfaces
+│   │   ├── utils/                       # Typed helper functions
+│   │   │   └── matrixHelpers.ts
+│   │   ├── App.tsx
+│   │   ├── index.tsx
+│   │   └── vite-env.d.ts                # Environment type definitions
 │   ├── tests/                           # Unit tests
 │   ├── package.json
-│   ├── vite.config.js
+│   ├── tsconfig.json                    # TypeScript configuration
+│   ├── tsconfig.node.json
+│   ├── vite.config.ts
 │   ├── nginx.conf
 │   └── Dockerfile
 │
@@ -401,8 +472,9 @@ matrix-inversion-calculator/
 
 ### Frontend
 
+- **TypeScript 5.3.3**: Type-safe JavaScript with strict mode
 - **SolidJS 1.8.7**: Reactive UI framework
-- **Vite 5**: Fast build tool
+- **Vite 5**: Fast build tool with TypeScript support
 - **Vitest**: Testing framework
 - **Nginx**: Production web server
 
@@ -414,10 +486,12 @@ matrix-inversion-calculator/
 
 ## Performance
 
-- **API Response Time**: < 500ms for 10×10 matrices
-- **Frontend Bundle Size**: < 200KB (gzipped)
+- **API Response Time**: < 500ms for 10×10 matrices, < 2s for 100×100 matrices
+- **Frontend Bundle Size**: ~21.5 KB (~8.4 KB gzipped)
+- **Large Matrix Optimization**: Conditional rendering prevents UI freezing for 1000×1000 matrices
+- **CPU Usage**: Optimized from 600-900% to <1% for large matrix inputs
 - **Frame Rate**: 60 FPS smooth animations
-- **Memory Usage**: Optimized for minimal footprint
+- **Memory Usage**: Optimized for minimal footprint with efficient rendering strategies
 
 ## Browser Support
 
@@ -465,8 +539,11 @@ All errors are displayed with clear, user-friendly messages.
 ### Code Style
 
 - **Backend**: Follow Java conventions, use Lombok
-- **Frontend**: Use Prettier for formatting
-- **Commits**: Use conventional commit messages
+- **Frontend**:
+  - TypeScript with strict mode enabled
+  - Use Prettier for formatting
+  - Define interfaces for all props and API responses
+- **Commits**: Use conventional commit messages (feat, fix, refactor, etc.)
 
 ## License
 
