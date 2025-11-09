@@ -4,21 +4,15 @@
 
 /**
  * Creates an empty matrix of given size.
- *
- * @param {number} size - Size of the square matrix
- * @returns {number[][]} Empty matrix
  */
-export function createEmptyMatrix(size) {
+export function createEmptyMatrix(size: number): number[][] {
   return Array(size).fill(null).map(() => Array(size).fill(0));
 }
 
 /**
  * Creates a random matrix with values between -10 and 10.
- *
- * @param {number} size - Size of the square matrix
- * @returns {number[][]} Random matrix
  */
-export function createRandomMatrix(size) {
+export function createRandomMatrix(size: number): number[][] {
   return Array(size).fill(null).map(() =>
     Array(size).fill(null).map(() =>
       Math.round((Math.random() * 20 - 10) * 10) / 10
@@ -28,11 +22,8 @@ export function createRandomMatrix(size) {
 
 /**
  * Creates an identity matrix of given size.
- *
- * @param {number} size - Size of the square matrix
- * @returns {number[][]} Identity matrix
  */
-export function createIdentityMatrix(size) {
+export function createIdentityMatrix(size: number): number[][] {
   return Array(size).fill(null).map((_, i) =>
     Array(size).fill(null).map((_, j) => (i === j ? 1 : 0))
   );
@@ -40,11 +31,8 @@ export function createIdentityMatrix(size) {
 
 /**
  * Validates a matrix cell value.
- *
- * @param {string} value - Value to validate
- * @returns {boolean} True if valid
  */
-export function isValidMatrixValue(value) {
+export function isValidMatrixValue(value: string): boolean {
   if (value === '' || value === '-' || value === '.') {
     return true;
   }
@@ -54,11 +42,8 @@ export function isValidMatrixValue(value) {
 
 /**
  * Parses a string value to a number, defaulting to 0 for invalid inputs.
- *
- * @param {string} value - Value to parse
- * @returns {number} Parsed number
  */
-export function parseMatrixValue(value) {
+export function parseMatrixValue(value: string): number {
   if (value === '' || value === '-' || value === '.') {
     return 0;
   }
@@ -68,12 +53,8 @@ export function parseMatrixValue(value) {
 
 /**
  * Formats a number for display in the matrix.
- *
- * @param {number} value - Value to format
- * @param {number} precision - Decimal places
- * @returns {string} Formatted value
  */
-export function formatMatrixValue(value, precision = 4) {
+export function formatMatrixValue(value: number, precision: number = 4): string {
   if (typeof value !== 'number' || isNaN(value) || !isFinite(value)) {
     return '0';
   }
@@ -87,11 +68,8 @@ export function formatMatrixValue(value, precision = 4) {
 
 /**
  * Converts a decimal to a fraction string (simple fractions only).
- *
- * @param {number} decimal - Decimal value
- * @returns {string} Fraction representation or decimal
  */
-export function toFraction(decimal) {
+export function toFraction(decimal: number): string {
   if (Number.isInteger(decimal)) {
     return decimal.toString();
   }
@@ -125,22 +103,16 @@ export function toFraction(decimal) {
 
 /**
  * Copies matrix data to clipboard as JSON.
- *
- * @param {number[][]} matrix - Matrix to copy
- * @returns {Promise<void>}
  */
-export async function copyMatrixToClipboard(matrix) {
+export async function copyMatrixToClipboard(matrix: number[][]): Promise<void> {
   const text = JSON.stringify(matrix, null, 2);
   await navigator.clipboard.writeText(text);
 }
 
 /**
  * Downloads matrix as a JSON file.
- *
- * @param {number[][]} matrix - Matrix to download
- * @param {string} filename - Name of the file
  */
-export function downloadMatrixAsJSON(matrix, filename = 'matrix.json') {
+export function downloadMatrixAsJSON(matrix: number[][], filename: string = 'matrix.json'): void {
   const blob = new Blob([JSON.stringify(matrix, null, 2)], {
     type: 'application/json',
   });
@@ -154,11 +126,8 @@ export function downloadMatrixAsJSON(matrix, filename = 'matrix.json') {
 
 /**
  * Downloads matrix as a CSV file.
- *
- * @param {number[][]} matrix - Matrix to download
- * @param {string} filename - Name of the file
  */
-export function downloadMatrixAsCSV(matrix, filename = 'matrix.csv') {
+export function downloadMatrixAsCSV(matrix: number[][], filename: string = 'matrix.csv'): void {
   const csv = matrix.map(row => row.join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
   const url = URL.createObjectURL(blob);

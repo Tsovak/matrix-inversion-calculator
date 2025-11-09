@@ -8,28 +8,34 @@ import {
 } from '../utils/matrixHelpers';
 import './MatrixInput.css';
 
+interface MatrixInputProps {
+  matrix: number[][];
+  onMatrixChange: (matrix: number[][]) => void;
+  size: number;
+  onSizeChange: (size: number) => void;
+}
+
+interface InputValues {
+  [key: string]: string;
+}
+
 /**
  * Matrix input component with size selection and cell editing.
- *
- * @param {Object} props
- * @param {number[][]} props.matrix - Current matrix
- * @param {Function} props.onMatrixChange - Callback when matrix changes
- * @param {number} props.size - Matrix size
- * @param {Function} props.onSizeChange - Callback when size changes
  */
-export default function MatrixInput(props) {
-  const [inputValues, setInputValues] = createSignal({});
+export default function MatrixInput(props: MatrixInputProps) {
+  const [inputValues, setInputValues] = createSignal<InputValues>({});
 
-  const handleSizeChange = (e) => {
-    const newSize = parseInt(e.target.value);
-    if (newSize >= 2 && newSize <= 10) {
+  const handleSizeChange = (e: Event) => {
+    const target = e.target as HTMLSelectElement;
+    const newSize = parseInt(target.value);
+    if (newSize >= 2 && newSize <= 1000) {
       props.onSizeChange(newSize);
       props.onMatrixChange(createEmptyMatrix(newSize));
       setInputValues({});
     }
   };
 
-  const handleCellChange = (row, col, value) => {
+  const handleCellChange = (row: number, col: number, value: string) => {
     const key = `${row}-${col}`;
     setInputValues({ ...inputValues(), [key]: value });
 
@@ -46,7 +52,7 @@ export default function MatrixInput(props) {
     }
   };
 
-  const getCellValue = (row, col) => {
+  const getCellValue = (row: number, col: number): string => {
     const key = `${row}-${col}`;
     const inputValue = inputValues()[key];
     if (inputValue !== undefined) {
@@ -121,13 +127,13 @@ export default function MatrixInput(props) {
               {(row, rowIndex) => (
                 <tr role="row">
                   <For each={row}>
-                    {(cell, colIndex) => (
+                    {(_cell, colIndex) => (
                       <td role="gridcell">
                         <input
                           type="text"
                           value={getCellValue(rowIndex(), colIndex())}
                           onInput={(e) =>
-                            handleCellChange(rowIndex(), colIndex(), e.target.value)
+                            handleCellChange(rowIndex(), colIndex(), e.currentTarget.value)
                           }
                           class="matrix-cell"
                           aria-label={`Cell ${rowIndex() + 1},${colIndex() + 1}`}

@@ -5,27 +5,29 @@ import {
   downloadMatrixAsJSON,
   downloadMatrixAsCSV,
 } from '../utils/matrixHelpers';
+import { MatrixResponse } from '../services/api';
 import './MatrixOutput.css';
+
+interface MatrixOutputProps {
+  result: MatrixResponse | null;
+  loading: boolean;
+}
 
 /**
  * Matrix output component displaying the inverted matrix with mathematical notation.
- *
- * @param {Object} props
- * @param {Object} props.result - Result from API (success, inverted, determinant, etc.)
- * @param {boolean} props.loading - Whether calculation is in progress
  */
-export default function MatrixOutput(props) {
+export default function MatrixOutput(props: MatrixOutputProps) {
   const [copied, setCopied] = createSignal(false);
-  let matrixDisplayRef;
-  let matrixTableRef;
+  let matrixDisplayRef: HTMLDivElement | undefined;
+  let matrixTableRef: HTMLTableElement | undefined;
 
   // Update bracket scale based on table height
   createEffect(() => {
     if (props.result?.success && matrixTableRef && matrixDisplayRef) {
       setTimeout(() => {
-        const tableHeight = matrixTableRef.offsetHeight;
+        const tableHeight = matrixTableRef!.offsetHeight;
         const scale = Math.max(1, tableHeight / 40);
-        matrixDisplayRef.style.setProperty('--bracket-scale', scale);
+        matrixDisplayRef!.style.setProperty('--bracket-scale', scale.toString());
       }, 50);
     }
   });
@@ -64,13 +66,13 @@ export default function MatrixOutput(props) {
       </Show>
 
       <Show when={!props.loading && props.result}>
-        <Show when={props.result.success}>
+        <Show when={props.result!.success}>
           <div class="success-state">
             <div class="matrix-display" ref={matrixDisplayRef} role="region" aria-label="Inverted matrix">
               <div class="matrix-bracket left">(</div>
               <table class="output-matrix" ref={matrixTableRef}>
                 <tbody>
-                  <For each={props.result.inverted}>
+                  <For each={props.result!.inverted}>
                     {(row) => (
                       <tr>
                         <For each={row}>
@@ -91,11 +93,11 @@ export default function MatrixOutput(props) {
             <div class="result-info">
               <div class="info-item">
                 <span class="label">Determinant:</span>
-                <span class="value">{formatMatrixValue(props.result.determinant, 4)}</span>
+                <span class="value">{formatMatrixValue(props.result!.determinant!, 4)}</span>
               </div>
               <div class="info-item">
                 <span class="label">Calculation Time:</span>
-                <span class="value">{props.result.calculationTime}ms</span>
+                <span class="value">{props.result!.calculationTime}ms</span>
               </div>
             </div>
 
@@ -125,12 +127,12 @@ export default function MatrixOutput(props) {
           </div>
         </Show>
 
-        <Show when={!props.result.success}>
+        <Show when={!props.result!.success}>
           <div class="error-state" role="alert">
             <div class="error-icon">⚠️</div>
             <h3>Matrix is Not Invertible</h3>
-            <p class="error-message">{props.result.error}</p>
-            <p class="error-code">Error Code: {props.result.errorCode}</p>
+            <p class="error-message">{props.result!.error}</p>
+            <p class="error-code">Error Code: {props.result!.errorCode}</p>
             <div class="error-help">
               <p>Common reasons:</p>
               <ul>

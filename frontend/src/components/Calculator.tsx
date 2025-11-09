@@ -1,7 +1,7 @@
 import { createSignal } from 'solid-js';
 import MatrixInput from './MatrixInput';
 import MatrixOutput from './MatrixOutput';
-import { invertMatrix } from '../services/api';
+import { invertMatrix, MatrixResponse } from '../services/api';
 import { createEmptyMatrix } from '../utils/matrixHelpers';
 import './Calculator.css';
 
@@ -9,10 +9,10 @@ import './Calculator.css';
  * Main calculator component that orchestrates matrix input and output.
  */
 export default function Calculator() {
-  const [size, setSize] = createSignal(3);
-  const [matrix, setMatrix] = createSignal(createEmptyMatrix(3));
-  const [result, setResult] = createSignal(null);
-  const [loading, setLoading] = createSignal(false);
+  const [size, setSize] = createSignal<number>(3);
+  const [matrix, setMatrix] = createSignal<number[][]>(createEmptyMatrix(3));
+  const [result, setResult] = createSignal<MatrixResponse | null>(null);
+  const [loading, setLoading] = createSignal<boolean>(false);
 
   const handleCalculate = async () => {
     setLoading(true);
@@ -32,12 +32,12 @@ export default function Calculator() {
     }
   };
 
-  const handleSizeChange = (newSize) => {
+  const handleSizeChange = (newSize: number) => {
     setSize(newSize);
     setResult(null);
   };
 
-  const handleMatrixChange = (newMatrix) => {
+  const handleMatrixChange = (newMatrix: number[][]) => {
     setMatrix(newMatrix);
     setResult(null);
   };
