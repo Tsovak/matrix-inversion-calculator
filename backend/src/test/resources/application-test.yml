@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: matrix-inversion-calculator-test
+
+logging:
+  level:
+    root: WARN
+    com.example.matrix: INFO
