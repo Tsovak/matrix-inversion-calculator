@@ -1,8 +1,8 @@
-rootProject.name = 'matrix-inversion-calculator'
-
 pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
     }
 }
+
+rootProject.name = 'matrix-inversion-calculator'
